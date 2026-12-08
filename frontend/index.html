@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered multimodal course recommendation dashboard using MMGCN, Multimodal Transformer, and Multimodal NCF.">
+  <title>PERS — Personalized Education Recommendation System</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234F46E5'><path d='M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <!-- ======== SIDEBAR ======== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a8 8 0 0 1 8 8c0 3-1.5 5.5-4 7v3H8v-3c-2.5-1.5-4-4-4-7a8 8 0 0 1 8-8z"/>
+        <path d="M10 22h4"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 14a2 2 0 0 0 2-2"/>
+      </svg>
+      <div>
+        <h1>PERS</h1>
+        <span>Personalized Learning AI</span>
+      </div>
+    </div>
+
+    <nav>
+      <a class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a class="nav-item" data-view="recommendations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Recommendations
+      </a>
+      <a class="nav-item" data-view="comparison">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Model Comparison
+      </a>
+      <a class="nav-item" data-view="explorer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Courses
+      </a>
+      <a class="nav-item" data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Students
+      </a>
+      <a class="nav-item" data-view="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        About
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>Multimodal Deep Learning</p>
+      <p>&copy; 2025 PERS</p>
+    </div>
+  </aside>
+
+  <!-- ======== MAIN CONTENT ======== -->
+  <main class="main-content">
+    <!-- ---- HEADER ---- -->
+    <header class="header">
+      <div class="header-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="header-title">
+          <h2 id="page-title">Dashboard</h2>
+          <p id="page-subtitle">Overview of student learning analytics</p>
+        </div>
+      </div>
+      <div class="student-selector">
+        <label for="student-select">Student:</label>
+        <select id="student-select">
+          <option value="">Loading students...</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- ======== DASHBOARD VIEW ======== -->
+    <section id="dashboard-view" class="view active">
+      <div class="stats-grid">
+        <div class="stat-card indigo" id="stat-interactions">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="4" rx="1"/><rect x="4" y="12" width="16" height="4" rx="1"/><rect x="6" y="18" width="12" height="4" rx="1"/></svg>
+          </div>
+          <div class="stat-value">&mdash;</div>
+          <div class="stat-label">Total Interactions</div>
+        </div>
+        <div class="stat-card emerald" id="stat-completed">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="stat-value">&mdash;</div>
+          <div class="stat-label">Courses Completed</div>
+        </div>
+        <div class="stat-card amber" id="stat-rating">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="stat-value">&mdash;</div>
+          <div class="stat-label">Avg Rating</div>
+        </div>
+        <div class="stat-card rose" id="stat-liked">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="stat-value">&mdash;</div>
+          <div class="stat-label">Courses Liked</div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h3>Top Recommendations</h3>
+        <span>MMGCN Model</span>
+      </div>
+      <div id="dashboard-recs" class="recommendations-list">
+        <div class="loading-spinner"></div>
+      </div>
+    </section>
+
+    <!-- ======== RECOMMENDATIONS VIEW ======== -->
+    <section id="recommendations-view" class="view">
+      <div class="model-tabs">
+        <button class="model-tab active" data-model="mmgcn">MMGCN</button>
+        <button class="model-tab" data-model="transformer">Multimodal Transformer</button>
+        <button class="model-tab" data-model="ncf">Multimodal NCF</button>
+      </div>
+      <div id="recs-container" class="recommendations-list">
+        <div class="loading-spinner"></div>
+      </div>
+    </section>
+
+    <!-- ======== MODEL COMPARISON VIEW ======== -->
+    <section id="comparison-view" class="view">
+      <div class="comparison-section">
+        <div class="section-title"><h3>Classification Metrics</h3></div>
+        <p class="section-hint">How accurately each model predicts whether a student will engage with a given course.</p>
+        <table class="comparison-table" id="classification-table">
+          <thead>
+            <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 Score</th></tr>
+          </thead>
+          <tbody id="classification-tbody"></tbody>
+        </table>
+      </div>
+      <div class="comparison-section">
+        <div class="section-title"><h3>Recommendation Metrics (@5)</h3></div>
+        <p class="section-hint">How well each model ranks and surfaces the right courses within a top-5 list &mdash; a separate concern from raw classification accuracy.</p>
+        <table class="comparison-table" id="recommendation-table">
+          <thead>
+            <tr><th>Model</th><th>Precision@5</th><th>Recall@5</th><th>NDCG@5</th><th>Hit Rate@5</th></tr>
+          </thead>
+          <tbody id="recommendation-tbody"></tbody>
+        </table>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-container"><canvas id="classification-chart"></canvas></div>
+        <div class="chart-container"><canvas id="recommendation-chart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ======== COURSE EXPLORER VIEW ======== -->
+    <section id="explorer-view" class="view">
+      <div class="course-filters">
+        <input type="text" id="course-search" class="search-input" placeholder="Search courses by title or description...">
+        <select id="category-filter" class="filter-select"><option value="All">All Categories</option></select>
+        <select id="difficulty-filter" class="filter-select">
+          <option value="All">All Difficulties</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+      <div id="courses-container" class="courses-grid">
+        <div class="loading-spinner"></div>
+      </div>
+    </section>
+
+    <!-- ======== STUDENT PROFILE VIEW ======== -->
+    <section id="profile-view" class="view">
+      <div class="profile-grid">
+        <div class="profile-card" id="profile-info">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profile-avatar">S</div>
+            <div>
+              <h3 id="profile-name">Select a student</h3>
+              <p id="profile-field">&mdash;</p>
+            </div>
+          </div>
+          <div class="profile-details">
+            <div class="detail-row"><span class="detail-label">Education Level</span><span id="profile-education" class="detail-value">&mdash;</span></div>
+            <div class="detail-row"><span class="detail-label">Primary Interest</span><span id="profile-primary" class="detail-value">&mdash;</span></div>
+            <div class="detail-row"><span class="detail-label">Secondary Interest</span><span id="profile-secondary" class="detail-value">&mdash;</span></div>
+            <div class="detail-row"><span class="detail-label">Preferred Difficulty</span><span id="profile-difficulty" class="detail-value">&mdash;</span></div>
+            <div class="detail-row"><span class="detail-label">Interest Strength</span><span id="profile-strength" class="detail-value">&mdash;</span></div>
+            <div class="detail-row"><span class="detail-label">Avg Watch %</span><span id="profile-watch" class="detail-value">&mdash;</span></div>
+          </div>
+        </div>
+        <div class="interaction-history">
+          <div class="section-title"><h3>Recent Interactions</h3></div>
+          <div id="interactions-list" class="interactions-list">
+            <p class="no-data">Select a student to view interactions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== ABOUT VIEW ======== -->
+    <section id="about-view" class="view">
+      <div class="about-section">
+        <h3>About PERS</h3>
+        <p>The <strong>Personalized Education Recommendation System (PERS)</strong> is a multimodal deep learning platform that recommends courses to students by analyzing text, audio, and video features of educational content.</p>
+
+        <h4>Models</h4>
+        <div class="about-models-grid">
+          <div class="about-model-card">
+            <h5>MMGCN</h5>
+            <p>Multimodal Graph Convolutional Network — learns student-course interactions through graph message passing combined with fused multimodal embeddings.</p>
+          </div>
+          <div class="about-model-card">
+            <h5>Multimodal Transformer</h5>
+            <p>Transformer-based architecture that applies self-attention across text, audio, and video modalities to capture cross-modal relationships for recommendation.</p>
+          </div>
+          <div class="about-model-card">
+            <h5>Multimodal NCF</h5>
+            <p>Neural Collaborative Filtering model extended with multimodal course features, combining user-item embeddings with deep feature fusion for personalized ranking.</p>
+          </div>
+        </div>
+
+        <h4>Dataset</h4>
+        <p>1,000 students &middot; 500 courses &middot; Multiple interaction types &middot; Multimodal features (text embeddings, audio features, video features)</p>
+
+        <h4>Architecture</h4>
+        <p>Backend: FastAPI + PyTorch &nbsp;|&nbsp; Frontend: Vanilla HTML/CSS/JS + Chart.js &nbsp;|&nbsp; Inference: Real-time top-K ranking from trained model checkpoints</p>
+
+        <h4>Technology Stack</h4>
+        <div class="tech-stack">
+          <span class="tech-badge">Python</span>
+          <span class="tech-badge">PyTorch</span>
+          <span class="tech-badge">FastAPI</span>
+          <span class="tech-badge">Chart.js</span>
+          <span class="tech-badge">HTML5</span>
+          <span class="tech-badge">CSS3</span>
+          <span class="tech-badge">JavaScript ES6</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ======== COURSE DETAIL MODAL ======== -->
+<div class="modal-overlay" id="course-modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modal-close">&times;</button>
+    <h3 id="modal-title">Course Title</h3>
+    <div class="modal-meta">
+      <span class="badge" id="modal-category">Category</span>
+      <span class="difficulty-tag" id="modal-difficulty">Difficulty</span>
+      <span id="modal-course-id">C0001</span>
+    </div>
+    <p id="modal-description">Description</p>
+    <div id="modal-topics"></div>
+    <div class="media-tabs">
+      <button class="media-tab active" data-media="video">Video</button>
+      <button class="media-tab" data-media="audio">Audio</button>
+      <button class="media-tab" data-media="script">Transcript</button>
+    </div>
+    <div class="media-player" id="media-player">
+      <p class="no-data">Select a media tab</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

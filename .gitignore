@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.log
+*.tmp
+.cache/
+.ipynb_checkpoints/
+audio/
+videos/
+*.zip
+*.rar
+ 
+# Private dataset and derived features 
+/data/ 
+/features/ 
+/scripts/ 
+/audio/ 
+/videos/ 
+/results/ 
+/MASTER_RESEARCH_SOURCE.md
