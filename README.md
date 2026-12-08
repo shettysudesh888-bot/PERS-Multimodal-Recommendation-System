@@ -117,6 +117,8 @@ Online learning platforms face severe cold-start and sparse-interaction challeng
 
 All models were evaluated on the held-out **3,000-interaction test set** and ranked across all **500 candidate courses** (excluding training interactions) for test users with at least one positive interaction (`K = 5`). Metrics below are sourced directly from `all_models_corrected_comparison.csv`.
 
+**Shared Experimental Setup:** `Adam` optimizer (`lr = 1e-3`, `weight_decay = 1e-5`), `batch_size = 512`, `BCEWithLogitsLoss` with training-only class weight (`pos_weight = 0.1426`), `seed = 42`, and `K = 5` candidate-wide ranking with training-interaction masking.
+
 ### Classification Performance (Test Set, Threshold = 0.5)
 
 | Model | Accuracy | Precision | Recall | F1 Score |
@@ -206,6 +208,8 @@ python -m uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
 ```
 Open **http://localhost:8000** in your browser.  
 If hosting `frontend/` separately, set `window.PERS_API_BASE_URL` before `app.js` loads and configure allowed origins via the `PERS_FRONTEND_ORIGINS` environment variable.
+
+> **Note:** Because `data/` and `features/` are excluded from GitHub, running the evaluation scripts or FastAPI server from a fresh clone without those local directories will raise a missing-file `DataValidationError`.
 
 ---
 
